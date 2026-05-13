@@ -1,0 +1,19 @@
+# Virtual Environments
+venv/
+.venv/
+env/
+.env_dir/
+
+# Environment Variables
+.env
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Output files
+*.md
+!README.md
+!un_inequality_report.pdf
