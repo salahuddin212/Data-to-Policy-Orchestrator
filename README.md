@@ -4,6 +4,30 @@ This is an automated workflow built with LangGraph and Groq that takes a dense, 
 
 Instead of just tossing a document at a single language model and hoping for the best, this project uses a multi-agent system. Different "agents" handle specific parts of the pipeline: one extracts facts, one analyzes them, one drafts the document, and a final agent acts as a strict director who reviews the work and sends it back for rewrites if it's not good enough.
 
+## Architecture Diagram
+
+This project uses a state-machine architecture to coordinate specialized agents.
+
+```mermaid
+graph TD
+    A[PDF Document] --> B[Ingestor Node]
+    B --> C[Extractor Node]
+    C --> D[Policy Analyst Node]
+    D --> E[Communications Drafter]
+    E --> F[UN Director Reviewer]
+    F -- REJECTED --> E
+    F -- APPROVED --> G[Final Policy Brief]
+    
+    style F fill:#f96,stroke:#333,stroke-width:2px
+    style G fill:#00ff00,stroke:#333,stroke-width:2px
+```
+
+## Key Technical Highlights
+*   **Autonomous State Machine**: Built with **LangGraph** to handle complex branching logic and recursive feedback loops.
+*   **Structured Output**: Utilizes **Pydantic** to force LLMs to return strict JSON schemas, ensuring 100% reliability in data extraction.
+*   **High-Speed Inference**: Powered by **Groq (Llama 3.3)** for near-instant policy generation.
+*   **Human-in-the-loop Simulation**: Features a "Director" agent that enforces quality control, simulating a real-world multi-stage approval process.
+
 ## How it works
 
 The pipeline follows these steps:
@@ -46,6 +70,23 @@ Or, you can pass a specific PDF and tell it to save the output to a file:
 ```bash
 python orchestrator.py --pdf my_custom_report.pdf --output final_brief.md
 ```
+
+## Sample Output
+
+When the orchestrator completes, it produces a structured brief like this:
+
+> ### Executive Summary
+> The global economic landscape is marked by a stark contrast between the rapid growth of billionaire fortunes and the struggles of a significant proportion of the population...
+>
+> ### Key Findings
+> * Billionaire fortunes have risen three times faster than in previous years.
+> * 1 in 4 individuals struggle with food insecurity.
+>
+> ### Policy Implications
+> * Implementation of progressive taxation policies.
+> * Strengthening of social safety nets for the vulnerable.
+
+---
 
 ## Why build this?
 
